@@ -141,7 +141,7 @@ backup_if_real() {
     fi
 }
 for f in "$HOME/.zshrc" "$HOME/.tmux.conf" "$HOME/.gitconfig" \
-         "$HOME/.claude/settings.json" "$HOME/.config/nvim/init.lua" \
+         "$HOME/.claude/settings.json" "$HOME/.agents/writing-guide.md" "$HOME/.config/nvim/init.lua" \
          "$HOME/.config/mise/config.toml" "$HOME/.config/git/ignore" \
          "$HOME/.local/bin/xdg-open"; do
     backup_if_real "$f"
@@ -163,7 +163,7 @@ green "Linking stow packages"
 # The wsl package holds Windows-host shims (xdg-open, notify-send) that sit ahead
 # of /usr/bin on PATH — off WSL (native Linux or macOS) they'd shadow the working
 # tools, so stow it only under WSL.
-PACKAGES="zsh tmux nvim mise claude starship git"
+PACKAGES="zsh tmux nvim mise claude agents starship git"
 if grep -qiE '(microsoft|wsl)' /proc/version 2>/dev/null; then
     PACKAGES="$PACKAGES wsl"
 fi
