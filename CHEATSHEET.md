@@ -135,7 +135,8 @@ a split or use `ccwt`.
 
 - Aliases `cc` / `ccc` / `ccr`; worktree launcher `ccwt`; tmux popup `prefix C`.
 - **Attention notifier**: on finish / needing input it rings the bell, flags the tmux
-  window (clears when you switch to it), and fires a desktop notification.
+  window (clears when you switch to it), and fires a desktop notification. Skipped in
+  herdr, which plays its own sound and shows its own toast.
 
 ---
 

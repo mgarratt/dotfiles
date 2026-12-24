@@ -14,6 +14,9 @@
 
 set -uo pipefail
 
+# herdr plays its own sound and toast from Claude's reported status.
+[ -n "${HC_TERMINAL_ID:-}" ] && exit 0
+
 event="$(cat 2>/dev/null)"
 
 # Minimal, dependency-free JSON string lookup (best-effort; toast text only).
