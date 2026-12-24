@@ -48,5 +48,5 @@ direnv     = "latest"          # per-dir env loading (hooked in zsh; starship mo
 "aqua:aws/aws-cli" = "latest"
 # uv: Python env/dependency manager. Default backend is already the official aqua release binary.
 "aqua:astral-sh/uv" = "latest"
-"aqua:fluxcd/flux2" = "2.9.5"
+"aqua:fluxcd/flux2" = "2.10.2"
 "aqua:kubernetes/kubectl" = "1.36.4"
