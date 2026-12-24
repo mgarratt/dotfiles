@@ -72,14 +72,6 @@
     "type": "command",
     "command": "~/.claude/hooks/statusline.sh"
   },
-  "extraKnownMarketplaces": {
-    "example": {
-      "source": {
-        "source": "github",
-        "repo": "example/skills"
-      }
-    }
-  },
   "feedbackSurveyRate": 0,
   "voice": {
     "enabled": true,
@@ -87,8 +79,5 @@
   },
   "editorMode": "vim",
   "preferredNotifChannel": "notifications_disabled",
-  "showTurnDuration": true,
-  "enabledPlugins": {
-    "sdlc@example": true
-  }
+  "showTurnDuration": true
 }
