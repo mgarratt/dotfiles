@@ -5,10 +5,11 @@
 source ~/.zsh/env.zsh
 source ~/.zsh/aliases.zsh
 
-# Always start tmux if it's installed, we're not already in tmux, and not in VS Code.
+# Always start tmux if it's installed, we're not already in tmux, and not in VS Code or Herdr.
 # Two VS Code signals: TERM_PROGRAM is set in its integrated terminal; VSCODE_PID covers
 # cases where that doesn't propagate (e.g. a re-exec'd login shell).
-if (( $+commands[tmux] )) && [[ -z "$TMUX" ]] && [[ -z "${VSCODE_PID:-}" ]] && [[ "${TERM_PROGRAM:-}" != "vscode" ]]; then
+# Herdr terminals carry HC_TERMINAL_ID (Herdr reports TERM_PROGRAM=ghostty, so that can't tell it from Ghostty).
+if (( $+commands[tmux] )) && [[ -z "$TMUX" ]] && [[ -z "${VSCODE_PID:-}" ]] && [[ "${TERM_PROGRAM:-}" != "vscode" ]] && [[ -z "${HC_TERMINAL_ID:-}" ]]; then
     TMUX_SESSION=${TMUX_SESSION:-'zsh-session'}
     # Only close the terminal once tmux has actually run. If tmux fails to start,
     # fall through to a plain shell so the error stays visible instead of the
@@ -55,7 +56,10 @@ for file in ~/.zsh/completions/*.zsh(N); do source "$file"; done
 # Secrets: decrypt with sops+age and load into the environment
 export SOPS_AGE_KEY_FILE="${SOPS_AGE_KEY_FILE:-$HOME/.config/sops/age/keys.txt}"
 if [[ -f ~/.zsh/secrets.enc.env ]] && (( $+commands[sops] )); then
+    # allexport: dotenv lines have no `export`, and child processes need these.
+    setopt allexport
     source <(sops -d --output-type dotenv ~/.zsh/secrets.enc.env 2>/dev/null)
+    unsetopt allexport
 fi
 
 # Prompt
