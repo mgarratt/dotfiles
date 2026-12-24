@@ -40,13 +40,14 @@ rust      = "stable"   # rustup-direct only if a project needs nightly/component
 ruff       = "latest"          # python lint + format
 shellcheck = "latest"          # shell lint
 "npm:prettier" = "latest"      # web/markdown/yaml format (via mise node)
+# DX CLI (getdx.com).
+# An npm package, not a brew formula. Auth lives in ~/.config/dx after `dx login`.
+"npm:@get-dx/cli" = "latest"
 direnv     = "latest"          # per-dir env loading (hooked in zsh; starship module)
 # git pager. Explicit aqua backend for the official linux/arm64 release (same reason
 # as neovim/terraform above); the bare name can resolve to a source-build backend.
 "aqua:dandavison/delta" = "latest"
-# AWS CLI (SSO login + Bedrock). Default backend
-# is already the official aqua release binary.
+# AWS CLI. Default backend is already the official aqua release binary.
 "aqua:aws/aws-cli" = "latest"
-# uv: Python env/dependency manager. Default
-# backend is already the official aqua release binary.
+# uv: Python env/dependency manager. Default backend is already the official aqua release binary.
 "aqua:astral-sh/uv" = "latest"
