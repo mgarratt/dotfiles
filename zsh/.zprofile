@@ -10,3 +10,6 @@ if [[ -z "${WSL_DISTRO_NAME:-}" ]] && (( $+commands[wslpath] )); then
     export WSL_DISTRO_NAME="${${(s:\:)$(wslpath -w /)}[-1]}"
     path+=(/mnt/c/Windows(N) /mnt/c/Windows/System32(N) /mnt/c/Users/*/AppData/Local/Programs/"Microsoft VS Code"/bin(N))
 fi
+
+# Per-machine login setup (e.g. Homebrew); untracked. Last, so its PATH entries win.
+[[ -f ~/.zprofile.local ]] && source ~/.zprofile.local

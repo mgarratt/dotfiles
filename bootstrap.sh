@@ -140,7 +140,7 @@ backup_if_real() {
         green "Backed up $target -> $BACKUP_DIR/${target#"$HOME"/}"
     fi
 }
-for f in "$HOME/.zshrc" "$HOME/.tmux.conf" "$HOME/.gitconfig" \
+for f in "$HOME/.zshrc" "$HOME/.zprofile" "$HOME/.tmux.conf" "$HOME/.gitconfig" \
          "$HOME/.claude/settings.json" "$HOME/.agents/writing-guide.md" "$HOME/.config/nvim/init.lua" \
          "$HOME/.config/mise/config.toml" "$HOME/.config/git/ignore" \
          "$HOME/.local/bin/xdg-open"; do
