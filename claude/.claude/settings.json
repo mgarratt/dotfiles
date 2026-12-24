@@ -37,6 +37,16 @@
   },
   "model": "opus",
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -n \"$HC_TERMINAL_ID\" ]; then echo \"Running in herdr-core terminal $HC_TERMINAL_ID (hc CLI, usually viewed in herdr-app), not the older herdr TUI. See the hc skill.\"; fi"
+          }
+        ]
+      }
+    ],
     "Notification": [
       {
         "hooks": [
