@@ -6,6 +6,10 @@ has claude || return
 alias cc='claude'
 alias ccc='claude --continue'
 alias ccr='claude --resume'
+alias cc-h='claude --model haiku'
+alias cc-s='claude --model sonnet'
+alias cc-o='claude --model opus'
+alias cc-f='claude --model fable'
 
 # ccwt <branch> [base-ref]: create a git worktree for <branch> and open Claude
 # in it — for running an agent on a branch without disturbing your checkout.

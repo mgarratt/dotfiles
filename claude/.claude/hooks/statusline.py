@@ -119,6 +119,16 @@ def main():
         if w.get("resets_at"):
             seg[key + "_reset"] = "\033[2;37m(%s)\033[0m" % until(w["resets_at"])
 
+    sp = rl.get("spend_limit") or {}
+    p = sp.get("used_percentage")
+    if p is not None:
+        label = "💰 " + (sp.get("period") or "spend") + " " + gauge(p)
+        if sp.get("used_usd") is not None and sp.get("limit_usd") is not None:
+            label += " $%.0f/$%.0f" % (sp["used_usd"], sp["limit_usd"])
+        seg["spend"] = label
+        if sp.get("resets_at"):
+            seg["spend_reset"] = "\033[2;37m(%s)\033[0m" % until(sp["resets_at"])
+
     def join(keys):
         return " ".join(seg[k] for k in keys if k in seg)
 
@@ -127,9 +137,10 @@ def main():
 
     # --- one line: drop extras in priority order until it fits -----------------
     ORDER = ["dirbranch", "lines", "model", "context", "cost", "style",
-             "five_hour", "five_hour_reset", "seven_day", "seven_day_reset"]
+             "five_hour", "five_hour_reset", "seven_day", "seven_day_reset",
+             "spend", "spend_reset"]
     active = [k for k in ORDER if k in seg]
-    for victim in ["seven_day_reset", "five_hour_reset", "style",
+    for victim in ["spend_reset", "seven_day_reset", "five_hour_reset", "style",
                    "lines", "dirbranch", "cost"]:
         if fits(active):
             break
@@ -151,8 +162,9 @@ def main():
 
     row1 = fit_row(["dirbranch", "lines", "model", "context", "cost", "style"],
                    ["style", "dirbranch", "lines", "cost", "model"])  # context kept
-    row2 = fit_row(["five_hour", "five_hour_reset", "seven_day", "seven_day_reset"],
-                   ["seven_day_reset", "five_hour_reset", "seven_day", "five_hour"])
+    row2 = fit_row(["five_hour", "five_hour_reset", "seven_day", "seven_day_reset",
+                    "spend", "spend_reset"],
+                   ["spend_reset", "seven_day_reset", "five_hour_reset", "seven_day", "five_hour"])
     out = row1
     if row2.strip():
         out += "\n" + row2
