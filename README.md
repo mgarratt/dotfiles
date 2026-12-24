@@ -41,6 +41,7 @@ Each top-level directory is a stow package whose tree mirrors `$HOME`:
 | `nvim`     | `~/.config/nvim/`                 |
 | `mise`     | `~/.config/mise/`                 |
 | `claude`   | `~/.claude/`                      |
+| `agents`   | `~/.agents/` (writing guide shared by coding agents) |
 | `starship` | `~/.config/starship.toml`         |
 | `git`      | `~/.gitconfig`, `~/.config/git/`  |
 | `wsl`      | `~/.local/bin/` shims (`xdg-open`, `notify-send`) — WSL-only |
