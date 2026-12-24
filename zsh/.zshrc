@@ -53,14 +53,18 @@ autoload -Uz compinit && compinit -C
 # Tool completions & integrations — each file no-ops when its tool is absent
 for file in ~/.zsh/completions/*.zsh(N); do source "$file"; done
 
-# Secrets: decrypt with sops+age and load into the environment
+# Personal secrets: decrypt with sops+age and load into the environment. Work machines
+# don't get the age key, so this is skipped there.
 export SOPS_AGE_KEY_FILE="${SOPS_AGE_KEY_FILE:-$HOME/.config/sops/age/keys.txt}"
-if [[ -f ~/.zsh/secrets.enc.env ]] && (( $+commands[sops] )); then
+if [[ -f ~/.zsh/secrets.enc.env && -f "$SOPS_AGE_KEY_FILE" ]] && (( $+commands[sops] )); then
     # allexport: dotenv lines have no `export`, and child processes need these.
     setopt allexport
     source <(sops -d --output-type dotenv ~/.zsh/secrets.enc.env 2>/dev/null)
     unsetopt allexport
 fi
+
+# Per-machine config and work credentials; untracked.
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # Prompt
 has starship && eval "$(starship init zsh)"

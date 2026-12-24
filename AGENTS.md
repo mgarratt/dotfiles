@@ -22,6 +22,8 @@ machine; day-to-day, files are symlinked into `$HOME` by stow.
 
 - Never commit plaintext secrets. The only place secrets live is the sops-encrypted
   `zsh/.zsh/secrets.enc.env`; edit it with `sops zsh/.zsh/secrets.enc.env`.
+- Work credentials never go in this repo, even encrypted. They belong in the machine's
+  credential store, loaded from the untracked `~/.zshrc.local`.
 - Never print, echo, or paste decrypted secret values.
 - The age private key (`~/.config/sops/age/keys.txt`) is machine-local: never committed,
   never generated automatically by tooling.

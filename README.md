@@ -77,3 +77,13 @@ the environment at shell startup via `sops`. The age private key
 (`~/.config/sops/age/keys.txt`) is machine-local and never committed — carry it to new
 machines out-of-band. Public recipients are configured in `.sops.yaml`. Edit secrets
 with `sops zsh/.zsh/secrets.enc.env`.
+
+This file is for personal secrets only. Work machines don't get the age key; their
+credentials are loaded from the OS credential store by `~/.zshrc.local`, which is
+untracked. On macOS:
+
+```sh
+security add-generic-password -U -a "$USER" -s <name> -w   # prompts for the value
+# in ~/.zshrc.local:
+export TOKEN="$(security find-generic-password -a "$USER" -s <name> -w 2>/dev/null)"
+```
